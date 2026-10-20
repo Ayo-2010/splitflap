@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitflap — Departures Board</title>
+<meta name="description" content="A working amber split-flap departures board with mechanical letter flips, a clock, delay controls and a dispatch desk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="hall">
+
+<main class="board" aria-labelledby="boardTitle">
+  <div class="board-lamps" aria-hidden="true"></div>
+  <div class="board-frame">
+    <span class="rivet rivet-tl" aria-hidden="true"></span>
+    <span class="rivet rivet-tr" aria-hidden="true"></span>
+    <span class="rivet rivet-bl" aria-hidden="true"></span>
+    <span class="rivet rivet-br" aria-hidden="true"></span>
+
+    <header class="board-head">
+      <div class="board-title">
+        <p class="board-kicker">Terminal 2 · International</p>
+        <h1 id="boardTitle">Departures</h1>
+        <p class="board-sub">One way · all gates · check in at desk</p>
+      </div>
+
+      <div class="clock-block">
+        <p class="clock-label">Local time</p>
+        <div class="clock-flaps" id="clockFlaps" aria-hidden="true"></div>
+        <p class="clock-support"><span id="boardDate">WED 21 OCT 2026</span> · <span id="clockSeconds">00</span> sec</p>
+        <span class="sr-only" id="srClock"></span>
+      </div>
+
+      <button type="button" class="sound-btn" id="soundBtn" aria-pressed="false">
+        <span class="sound-lamp" aria-hidden="true"></span>
+        <span id="soundText">Sound off</span>
+      </button>
+    </header>
+
+    <div class="board-toolbar">
+      <p class="toolbar-label">Display</p>
+      <div class="filters" id="filterRow" role="group" aria-label="Filter departures">
+        <button type="button" data-filter="ALL" aria-pressed="true">All</button>
+        <button type="button" data-filter="ON TIME" aria-pressed="false">On time</button>
+        <button type="button" data-filter="DELAYED" aria-pressed="false">Delayed</button>
+        <button type="button" data-filter="BOARDING" aria-pressed="false">Boarding</button>
+        <button type="button" data-filter="DEPARTED" aria-pressed="false">Departed</button>
+      </div>
+      <p class="board-count" id="rowCount">08 flights</p>
+    </div>
+
+    <div class="board-columns" aria-hidden="true">
+      <span>Time</span>
+      <span>Destination</span>
+      <span>Flight</span>
+      <span>Gate</span>
+      <span>Status</span>
+      <span>Ops</span>
+    </div>
+
+    <ul class="flight-rows" id="flightRows"></ul>
+    <p class="board-empty" id="boardEmpty" hidden>No services answer this filter. Clear the display to see every flight.</p>
+
+    <footer class="board-foot">
+      <p><span class="foot-lamp" aria-hidden="true"></span> Every flap set by hand · terminal 2</p>
+      <p>Gate changes announced at the desk</p>
+    </footer>
+  </div>
+</main>
+
+<section class="dispatch" aria-labelledby="dispatchHeading">
+  <div class="dispatch-intro">
+    <p class="dispatch-kicker">Dispatch desk · form 14-B</p>
+    <h2 id="dispatchHeading">Post a flight</h2>
+    <p>Enter a service and the board sets the flaps.</p>
+  </div>
+
+  <form id="addForm" novalidate>
+    <div class="field">
+      <label for="addTime">Time</label>
+      <input type="time" id="addTime" required>
+    </div>
+    <div class="field field-dest">
+      <label for="addDest">Destination</label>
+      <input type="text" id="addDest" maxlength="11" autocomplete="off" placeholder="HELSINKI" required>
+    </div>
+    <div class="field">
+      <label for="addCode">Flight</label>
+      <input type="text" id="addCode" maxlength="7" autocomplete="off" placeholder="AY 1331" required>
+    </div>
+    <div class="field field-gate">
+      <label for="addGate">Gate</label>
+      <input type="text" id="addGate" maxlength="2" autocomplete="off" placeholder="B4">
+    </div>
+    <div class="field">
+      <label for="addStatus">Status</label>
+      <select id="addStatus">
+        <option>ON TIME</option>
+        <option>BOARDING</option>
+        <option>DELAYED</option>
+        <option>DEPARTED</option>
+      </select>
+    </div>
+    <button type="submit" class="post-btn">Post flight</button>
+  </form>
+  <p class="form-error" id="formError" role="alert" hidden></p>
+</section>
+
+<footer class="hall-foot">
+  <p>Splitflap · departures hall · data kept in this browser</p>
+  <p>Board time is local · mechanical sound optional</p>
+</footer>
+
+</div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
