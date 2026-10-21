@@ -1219,3 +1219,21 @@ button {
     display: none !important;
   }
 }
+
+@media print {
+  body * { visibility: hidden; }
+  .board-frame, .board-frame * { visibility: visible; }
+  .board-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20mm;
+    background: white;
+    box-shadow: none;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+  }
+  .board-lamps, .sound-btn, .dispatch { display: none; }
+  .hall { border: none; box-shadow: none; }
+}
