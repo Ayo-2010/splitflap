@@ -2,6 +2,14 @@
 
 A working amber split-flap departures board with mechanical letter flips, a clock, delay controls and a dispatch desk.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Live Demo
 https://ayo-2010.github.io/splitflap/
 
